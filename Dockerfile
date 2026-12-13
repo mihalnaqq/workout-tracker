@@ -12,6 +12,7 @@ RUN python -m pip install --no-cache-dir -r requirements.txt \
     && useradd --system --gid app --home-dir /app app
 
 COPY --chown=app:app app/ ./app/
+COPY --chown=app:app sql/postgres/ ./sql/postgres/
 
 USER app
 EXPOSE 8000

@@ -23,6 +23,7 @@ class Settings(BaseSettings):
 
     postgres_host: NonEmptyString = "localhost"
     postgres_port: Port = 5432
+    postgres_connect_timeout: Annotated[int, Field(ge=1, le=60)] = 5
     postgres_db: NonEmptyString = "workout_tracker"
     postgres_user: NonEmptyString = "workout"
     postgres_password: SecretStr = SecretStr("")
