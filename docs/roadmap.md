@@ -12,16 +12,17 @@
 | 6. Тесты и CI/CD | pytest и GitHub Actions с сервисами БД, тестами и сборкой образа | Бизнес-правила, CRUD и интеграции с реальными БД; успешный запуск pipeline после публикации | `ci: add automated tests and docker build pipeline` |
 | 7. Подготовка к сдаче | Демонстрационные данные, окончательная инструкция запуска, описание индекса и аналитики | Полный запуск по README в чистом окружении | `docs: add demo data and project walkthrough` |
 
-Текущий статус: этап 1 завершён; этапы 2-7 не начаты. Автоматизированные проверки можно добавлять вместе с соответствующей функциональностью, а на этапе 6 объединить их в pipeline.
+Текущий статус: этап 1 завершён и опубликован; этап 2 завершён и готов к коммиту. Приложение проверено локально и в Docker, все три контейнера прошли healthcheck, выполнены проверки PostgreSQL и ClickHouse. Этапы 3-7 не начаты. Автоматизированные проверки можно добавлять вместе с соответствующей функциональностью, а на этапе 6 объединить их в pipeline.
 
-## Первый коммит
+## Коммиты
 
-В папке проекта после проверки файлов:
+Первый этап сохранён коммитом `2850f71` и опубликован в ветке `main`. Удалённый репозиторий `origin` подключён к `https://github.com/mihalnaqq/workout-tracker.git`.
+
+Для сохранения подготовленного второго этапа в папке проекта:
 
 ```powershell
-git add README.md docs .gitignore .gitattributes
+git add app requirements.txt Dockerfile docker-compose.yml .dockerignore .env.example README.md docs
 git diff --cached --stat
-git commit -m "docs: define workout tracker scope and development plan"
+git commit -m "feat: bootstrap application and docker services"
+git push
 ```
-
-Для публикации понадобится адрес репозитория GitHub. После его подключения первый push выполняется командой `git push -u origin main`. Адрес удалённого репозитория и учётные данные не входят в файлы проекта.
