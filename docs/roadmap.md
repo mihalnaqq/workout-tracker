@@ -12,17 +12,17 @@
 | 6. Тесты и CI/CD | pytest и GitHub Actions с сервисами БД, тестами и сборкой образа | Бизнес-правила, CRUD и интеграции с реальными БД; успешный запуск pipeline после публикации | `ci: add automated tests and docker build pipeline` |
 | 7. Подготовка к сдаче | Демонстрационные данные, окончательная инструкция запуска, описание индекса и аналитики | Полный запуск по README в чистом окружении | `docs: add demo data and project walkthrough` |
 
-Текущий статус: этапы 1 и 2 завершены и сохранены коммитами. Этап 3 завершён и готов к отдельному коммиту: схема PostgreSQL, миграции и слой подключений реализованы, 10 интеграционных тестов прошли, обновлённый контейнер запущен и применил схему автоматически. Этапы 4-7 не начаты. На этапе 6 существующие проверки будут включены в pipeline вместе с тестами следующей функциональности.
+Текущий статус: этапы 1-3 завершены и сохранены коммитами. Этап 4 завершён и готов к отдельному коммиту: реализован API учёта тренировок, все 18 интеграционных тестов прошли, обновлённый контейнер запущен и проверен HTTP-сценарием. Этапы 5-7 не начаты. На этапе 6 существующие проверки будут включены в pipeline вместе с тестами следующей функциональности.
 
 ## Коммиты
 
-Первый этап сохранён коммитом `2850f71`, второй - `b4d65b0`. Удалённый репозиторий `origin` подключён к `https://github.com/mihalnaqq/workout-tracker.git`.
+Первый этап сохранён коммитом `2850f71`, второй - `b4d65b0`, третий - `2e210a0`. Удалённый репозиторий `origin` подключён к `https://github.com/mihalnaqq/workout-tracker.git`.
 
-Для сохранения третьего этапа в папке проекта:
+Для сохранения четвёртого этапа в папке проекта:
 
 ```powershell
-git add app sql tests requirements.txt Dockerfile docker-compose.yml .dockerignore .env.example README.md docs
+git add app tests requirements-dev.txt README.md docs
 git diff --cached --stat
-git commit -m "feat: add postgres schema and database access"
+git commit -m "feat: implement workout tracking operations"
 git push
 ```

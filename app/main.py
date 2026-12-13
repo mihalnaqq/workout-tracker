@@ -7,7 +7,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.api.health import router as health_router
-from app.config import get_settings
+from app.api import athletes, exercises, workouts, workout_sets
+from app.api.errors import register_error_handlers
+from app.config import Settings, get_settings
 from app.migrate import apply_migrations
 
 logger = logging.getLogger(__name__)
@@ -26,16 +28,19 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logger.info("Приложение остановлено")
 
 
-def create_app() -> FastAPI:
-    settings = get_settings()
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings if settings is not None else get_settings()
     application = FastAPI(
         title=settings.app_name,
         description="Учебный проект: журнал тренировок и аналитика нагрузки.",
-        version="0.2.0",
+        version="0.3.0",
         lifespan=lifespan,
     )
     application.state.settings = settings
     application.include_router(health_router)
+    for router in (athletes.router, exercises.router, workouts.router, workout_sets.router):
+        application.include_router(router)
+    register_error_handlers(application)
     return application
 
 
