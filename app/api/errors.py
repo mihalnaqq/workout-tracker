@@ -7,6 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from app.services.errors import InvalidInputError, NotFoundError
+from app.analytics.errors import AnalyticsConflictError, AnalyticsUnavailableError
 
 logger = logging.getLogger(__name__)
 ERROR_RESPONSES = {
@@ -39,7 +40,18 @@ async def database_error_handler(request: Request, exc: psycopg.Error):
     return JSONResponse(status_code=status, content={"detail": message})
 
 
+async def analytics_error_handler(request: Request, exc: Exception):
+    if isinstance(exc, AnalyticsConflictError):
+        return JSONResponse(status_code=409, content={"detail": str(exc)})
+    logger.warning("Ошибка аналитики: type=%s", type(exc).__name__)
+    return JSONResponse(status_code=503, content={
+        "detail": "ClickHouse недоступен или не выполнил запрос. Проверьте сервис и повторите операцию",
+    })
+
+
 def register_error_handlers(application: FastAPI) -> None:
     application.add_exception_handler(NotFoundError, not_found_handler)
     application.add_exception_handler(InvalidInputError, invalid_input_handler)
     application.add_exception_handler(psycopg.Error, database_error_handler)
+    application.add_exception_handler(AnalyticsConflictError, analytics_error_handler)
+    application.add_exception_handler(AnalyticsUnavailableError, analytics_error_handler)

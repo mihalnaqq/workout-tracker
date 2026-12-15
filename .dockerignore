@@ -5,5 +5,7 @@
 !sql/
 !sql/postgres/
 !sql/postgres/*.sql
+!sql/clickhouse/
+!sql/clickhouse/*.sql
 **/__pycache__/
 **/*.py[cod]

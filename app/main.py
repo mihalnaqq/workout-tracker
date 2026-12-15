@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.api.health import router as health_router
-from app.api import athletes, exercises, workouts, workout_sets
+from app.api import analytics, athletes, exercises, workouts, workout_sets
 from app.api.errors import register_error_handlers
 from app.config import Settings, get_settings
 from app.migrate import apply_migrations
@@ -33,11 +33,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application = FastAPI(
         title=settings.app_name,
         description="Учебный проект: журнал тренировок и аналитика нагрузки.",
-        version="0.3.0",
+        version="0.4.0",
         lifespan=lifespan,
     )
     application.state.settings = settings
     application.include_router(health_router)
+    application.include_router(analytics.router)
     for router in (athletes.router, exercises.router, workouts.router, workout_sets.router):
         application.include_router(router)
     register_error_handlers(application)

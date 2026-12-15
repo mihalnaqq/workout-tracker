@@ -13,6 +13,7 @@ RUN python -m pip install --no-cache-dir -r requirements.txt \
 
 COPY --chown=app:app app/ ./app/
 COPY --chown=app:app sql/postgres/ ./sql/postgres/
+COPY --chown=app:app sql/clickhouse/ ./sql/clickhouse/
 
 USER app
 EXPOSE 8000

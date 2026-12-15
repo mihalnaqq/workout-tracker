@@ -30,6 +30,7 @@ class Settings(BaseSettings):
 
     clickhouse_host: NonEmptyString = "localhost"
     clickhouse_port: Port = 8123
+    clickhouse_timeout: Annotated[int, Field(ge=1, le=300)] = 30
     clickhouse_db: NonEmptyString = "workout_analytics"
     clickhouse_user: NonEmptyString = "workout"
     clickhouse_password: SecretStr = SecretStr("")
