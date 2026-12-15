@@ -12,17 +12,21 @@
 | 6. Тесты и CI/CD | pytest и GitHub Actions с сервисами БД, тестами и сборкой образа | Бизнес-правила, CRUD и интеграции с реальными БД; успешный запуск pipeline после публикации | `ci: add automated tests and docker build pipeline` |
 | 7. Подготовка к сдаче | Демонстрационные данные, окончательная инструкция запуска, описание индекса и аналитики | Полный запуск по README в чистом окружении | `docs: add demo data and project walkthrough` |
 
-Текущий статус: этапы 1-4 завершены и сохранены коммитами. Этап 5 завершён и готов к отдельному коммиту: таблица ClickHouse, полное обновление снимка, недельный отчёт, HTTP-методы и команда синхронизации. Все 27 интеграционных тестов прошли. Обновлённый Docker-образ собран и запущен, все сервисы имеют статус `healthy`; команда и HTTP-методы аналитики проверены на контейнере. Остались два этапа: 6 - автоматические проверки и сборка в GitHub Actions; 7 - демонстрационные данные, окончательная документация и проверка запуска с нуля.
+Текущий статус: этапы 1-4 сохранены коммитами. Этап 5 завершён, его изменения подготовлены в индексе Git. Этап 6 реализован поверх него: pytest, GitHub Actions, отчёт тестов, сборка и HTTP-проверка контейнера. Локально прошли все 27 тестов и 48 вложенных проверок, workflow проверен actionlint. После отправки коммитов нужно дождаться первого успешного запуска Actions. По реализации остался этап 7: демонстрационные данные, окончательная документация и проверка запуска с нуля.
 
 ## Коммиты
 
 Первый этап сохранён коммитом `2850f71`, второй - `b4d65b0`, третий - `2e210a0`, четвёртый - `f71d4a5`. Удалённый репозиторий `origin` подключён к `https://github.com/mihalnaqq/workout-tracker.git`.
 
-Для сохранения пятого этапа в папке проекта:
+Этап 5 уже подготовлен в индексе, а изменения этапа 6 оставлены в рабочей папке. Чтобы сохранить их отдельно, выполните команды по порядку. Перед первым коммитом не запускайте `git add .`, иначе этапы смешаются:
 
 ```powershell
-git add app sql/clickhouse tests/integration/test_analytics.py .dockerignore .env.example Dockerfile docker-compose.yml README.md docs
 git diff --cached --stat
 git commit -m "feat: add clickhouse workout analytics"
+git add .github/workflows/ci.yml pytest.ini requirements-dev.txt scripts/smoke_test.py .gitignore README.md docs/ci.md docs/roadmap.md
+git diff --cached --stat
+git commit -m "ci: add automated tests and docker build pipeline"
 git push
 ```
+
+Затем проверьте последний запуск во вкладке [Actions](https://github.com/mihalnaqq/workout-tracker/actions). Настройка и чтение результатов описаны в [руководстве CI](ci.md).
