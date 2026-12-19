@@ -1,6 +1,6 @@
 # Система учета тренировок
 
-Подготовлен этап 6: автоматические проверки и сборка Docker-образа в GitHub Actions. Приложение позволяет вести журнал тренировок через Swagger UI и смотреть недельную статистику ClickHouse. Workflow проверен локально; первый запуск на GitHub нужно проверить после `git push`.
+Реализован этап 6: автоматические проверки и сборка Docker-образа в GitHub Actions. Приложение позволяет вести журнал тренировок через Swagger UI и смотреть недельную статистику ClickHouse. Локальные проверки и запуск workflow на GitHub прошли успешно.
 
 Репозиторий: [mihalnaqq/workout-tracker](https://github.com/mihalnaqq/workout-tracker).
 
@@ -172,7 +172,13 @@ docker compose exec app python -m app.analytics.sync
 
 Workflow [Tests and Docker build](.github/workflows/ci.yml) запускается при `push` и `pull request`. Он устанавливает зависимости, поднимает PostgreSQL и ClickHouse, запускает тесты, собирает образ приложения и проверяет его через HTTP. При неудаче выводятся журналы контейнеров; отчёт тестов сохраняется как артефакт.
 
-После отправки коммита откройте [Actions репозитория](https://github.com/mihalnaqq/workout-tracker/actions) и дождитесь зелёного статуса последнего запуска. Локально pytest прошёл все 27 тестов и 48 вложенных проверок на отдельных базах. Workflow проверен actionlint; выполнение на GitHub до публикации не проверено. Подробности и разбор ошибок: [руководство CI](docs/ci.md).
+После отправки коммита откройте [Actions репозитория](https://github.com/mihalnaqq/workout-tracker/actions) и дождитесь зелёного статуса последнего запуска. Локально pytest прошёл все 27 тестов и 48 вложенных проверок на отдельных базах. Workflow проверен actionlint; [запуск на GitHub для main](https://github.com/mihalnaqq/workout-tracker/actions/runs/50231503819) завершился успешно. Подробности и разбор ошибок: [руководство CI](docs/ci.md).
+
+## Работа с ветками
+
+Разработка ведётся в `develop`. Готовые изменения попадают в `main` через pull request после успешных проверок. Обычная отправка изменений: `git push origin develop`.
+
+Локальный запрет прямых push в `main` подключается командой `git config --local core.hooksPath .githooks`. В текущей рабочей папке он уже включён; после нового клонирования настройку нужно повторить. Порядок коммитов и слияния описан в [руководстве по веткам](docs/git-workflow.md).
 
 ## Документация
 
@@ -181,6 +187,7 @@ Workflow [Tests and Docker build](.github/workflows/ci.yml) запускаетс
 - [Методы API и первая тренировка](docs/api.md).
 - [Недельная аналитика и синхронизация](docs/analytics.md).
 - [Автоматические проверки в GitHub](docs/ci.md).
+- [Работа с develop и main](docs/git-workflow.md).
 - [Этапы разработки и коммиты](docs/roadmap.md).
 
-Каждый этап завершается проверкой результата и отдельным коммитом. Репозиторий GitHub подключён; после коммита изменения отправляются командой `git push`.
+Каждый этап завершается проверкой результата и отдельным коммитом в `develop`. В `main` изменения переносятся через pull request.

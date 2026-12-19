@@ -11,3 +11,4 @@ Dockerfile text eol=lf
 .dockerignore text eol=lf
 .env.example text eol=lf
 requirements*.txt text eol=lf
+.githooks/* text eol=lf

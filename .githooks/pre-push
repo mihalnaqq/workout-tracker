@@ -1,0 +1,11 @@
+#!/bin/sh
+# Inspect the destination ref, including explicit pushes such as develop:main.
+while read -r local_ref local_oid remote_ref remote_oid
+do
+    if [ "$remote_ref" = "refs/heads/main" ]; then
+        echo "Direct pushes to main are blocked." >&2
+        echo "Push develop and open a pull request from develop to main on GitHub." >&2
+        exit 1
+    fi
+done
+exit 0
